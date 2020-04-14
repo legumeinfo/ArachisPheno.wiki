@@ -4,7 +4,7 @@ ArachisPheno Developer Notes
 
 Sven Redsun
 
-svengato@svengato.com
+svengato [at] svengato [dot] com
 
 14 April 2020
 
@@ -350,11 +350,17 @@ Click Save.
 
 3c. The Change User screen will appear. Under Permissions, select Regular Users and move it to the guest user&#39;s Chosen Groups. Click Save.
 
-4. To upload a study and its phenotypes, click Submit Phenotypes and complete the form. Note that if the accessions mentioned in your study do not match an existing accession from the database, ArachisPheno will reject the study. If accepted, it will send an e-mail notice to the submitter.
+4. A Study file has the format
 
-5. In the admin interface, find this study under Submissions. Curate (which involves adding the relevant ontology terms for each phenotype, etc), then publish the study through the admin interface, under Submissions. The study will be visible once you set its status to Published. Any status change generates an e-mail message to the original submitter.
+accession_id,replicate_id,phenotype_1,phenotype_2,phenotype_3,...
 
-6. Useful Docker commands ([documentation](https://docs.docker.com/engine/reference/commandline/docker/))
+where phenotype_n is the name of the nth phenotype, followed by rows of accession id, replicate id, and phenotype values. Note that all phenotype values must currently be numeric, so make sure to remove any categorical or boolean columns. The python script scrub_study.py lets you specify which columns to omit.
+
+5. To upload a study and its phenotypes, click Submit Phenotypes and complete the form. Note that if the accessions mentioned in your study do not match an existing accession from the database, ArachisPheno will reject the study. If accepted, it will send an e-mail notice to the submitter.
+
+6. In the admin interface, find this study under Submissions. Curate (which involves adding the relevant ontology terms for each phenotype, etc), then publish the study through the admin interface, under Submissions. The study will be visible once you set its status to Published. Any status change generates an e-mail message to the original submitter.
+
+7. Useful Docker commands ([documentation](https://docs.docker.com/engine/reference/commandline/docker/))
 
 List currently running [all] containers
 
@@ -439,6 +445,8 @@ Replace the SQLite database with another kind, like PostgreSQL? We have seen two
 a. &quot;Too many SQL variables&quot; error in phenotype values.
 
 b. In arapheno/phenotypedb/views.py, lines 76-94, there should be a one-liner for tabulating accessions by country instead of by phenotype values (or replicates), but SQLite does not support it.
+
+Allow categorical and binary (boolean) phenotype values in addition to numeric ones.
 
 2. Cosmetic enhancements
 
