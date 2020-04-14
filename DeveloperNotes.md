@@ -1,3 +1,5 @@
+Converted to Md (https://word2md.com/) from Sven's docx file.  
+
 ArachisPheno Developer Notes
 
 Sven Redsun
