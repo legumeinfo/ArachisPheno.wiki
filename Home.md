@@ -1,3 +1,3 @@
 Welcome to the ArachisPheno wiki!
 
-Developer Doc
+[Developer Doc](https://github.com/legumeinfo/ArachisPheno/wiki/DeveloperNotes)
