@@ -1,3 +1,3 @@
 Welcome to the ArachisPheno wiki!
 
-[[Developer Doc|DeveloperNotes]]
+[[Developer Notes|DeveloperNotes]]
