@@ -322,11 +322,11 @@ arachispheno\_nginx\_1 is up-to-date
 
 sudo docker-compose up
 
-2. Open your browser to [dev.lis.ncgr.org:50007](http://dev.lis.ncgr.org:50007/) and login.
+2. Open your browser to [dev.lis.ncgr for ArachisPheno](dev.lis.ncgr for ArachisPheno) and login.
 
 3. Create a guest user through the admin interface.
 
-[dev.lis.ncgr.org:50007/admin](http://dev.lis.ncgr.org:50007/admin)
+[dev.lis.ncgr for ArachisPheno/admin](dev.lis.ncgr for ArachisPheno/admin)
 
 3a. If necessary, create a group for regular users.
 
