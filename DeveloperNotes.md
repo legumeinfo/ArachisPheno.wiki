@@ -76,7 +76,7 @@ arapheno/phenotypedb/fixtures/accessions.json
 
 data/\*.\*
 
-The data/ directory contains Sudhansu&#39;s raw data files, my python scripts for scrubbing them, and the resulting accessions and study files. To create your own accessions.json, adapt and run scrub\_accessions.py.
+The data/ directory contains Sudhansu&#39;s raw data files, my python scripts for scrubbing them, and the resulting accessions and study files. To create your own accessions.json, adapt and run scrub\_accessions.py. Note that accessions.json should contain country names (matching those in Google Charts [GeoChart](https://developers.google.com/chart/interactive/docs/gallery/geochart)) rather than abbreviated country codes.
 
 6. Before migration, edit arapheno/phenotypedb/forms.py and comment out lines 58 and 65, which look like
 
