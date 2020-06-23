@@ -60,7 +60,7 @@ psycopg2 still could not find Python.h, as the expected env/include directory wa
 
 mkdir env/include
 
-ln -s /usr/include/python2.7/ .
+ln -s /usr/include/python2.7/ .  #sdash: in env/include dir
 
 Then try again,
 
