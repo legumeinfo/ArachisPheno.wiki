@@ -59,8 +59,9 @@ which installed python2-devel, python-rpm-macros, python2-rpm-macros, python3-rp
 psycopg2 still could not find Python.h, as the expected env/include directory was missing. I created this, plus a symbolic link to the Python headers.
 
 mkdir env/include
-
-ln -s /usr/include/python2.7/ .  #sdash: in env/include dir
+cd env/include  #sdash added. Otherwise creates multiple errors in next step
+ln -s /usr/include/python2.7/ . 
+Back to ArachisPheno dir.
 
 Then try again,
 
