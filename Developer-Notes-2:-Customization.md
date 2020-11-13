@@ -13,6 +13,29 @@ Customization involves changing species information, institutional links, and co
 
 Since commit #20be020..., many of the changes required for customization can be made in the application settings file, `xxxpheno/xxxpheno/settings/defaults.py`. However, you will still need to edit some files by hand.
 
+APP_PREFIX = 'Arachis'  
+What comes before 'Pheno' in the application name, used for ...
+
+APP_NAME = APP_PREFIX + 'Pheno'  
+APP_NAME_LOWER = APP_NAME.lower()
+
+APP_SPECIES = 'peanut'
+
+APP_BACKGROUND_IMAGE = APP_NAME_LOWER + '_background.jpg'
+APP_CSS_FILENAME = APP_NAME_LOWER + '.css'
+
+APP_TITLE_BACKGROUND_COLOR = '#4D0D00'
+APP_TITLE_WIDTH = '275px'
+APP_TITLE_ICON = 'peanutbase_logo.png'
+APP_TITLE_ICON_WIDTH = 49
+APP_TITLE_ICON_HEIGHT = 42
+
+APP_TWITTER_FEED = 'https://twitter.com/peanutbaseorg'
+APP_TWITTER_TEXT = 'Tweets by PeanutBase'
+
+APP_CORRELATION_PHENOTYPE_IDS = '2,3,5,7,11,13,17,19,23,29'  
+Used for phenotype correlation examples. I think there is a limit of ten. Use less if your data contain less than ten phenotypes.
+
 To search for _text_ within all files in _root_directory_,
 
 `grep -rl root_directory -e text`
