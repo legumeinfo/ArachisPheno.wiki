@@ -1,16 +1,13 @@
-Converted to Md (https://word2md.com/) from Sven's docx file.  
+Converted to Markdown (https://word2md.com) from Sven's docx file (14 April 2020), and subsequently cleaned up and updated.
 
-ArachisPheno Developer Notes
+# ArachisPheno Developer Notes
 
-Sven Redsun
-
+Sven Redsun  
 svengato [at] svengato [dot] com
-
-14 April 2020
 
 These notes should help you set up ArachisPheno from scratch on a pristine virtual machine, and provide guidance for proposed forks like MedicPheno.
 
-**Setup**
+### Setup
 
 This assumes you have already set up a virtual machine, reverse proxy, etc on fisher.
 
@@ -69,17 +66,15 @@ Then try again,
 
 5. Copy required files not in the repository from dev-arachispheno:~/ArachisPheno
 
-arapheno/create\_pristine\_db.sh (optional)
-
-arapheno/arapheno/settings/private\_settings.py
-
-arapheno/phenotypedb/fixtures/accessions.json
+xxxpheno/create\_pristine\_db.sh (optional)  
+xxxpheno/xxxpheno/settings/private\_settings.py  
+xxxpheno/phenotypedb/fixtures/accessions.json
 
 data/\*.\*
 
 The data/ directory contains Sudhansu&#39;s raw data files, my python scripts for scrubbing them, and the resulting accessions and study files. To create your own accessions.json, adapt and run scrub\_accessions.py. Note that accessions.json should contain country names (matching those in Google Charts [GeoChart](https://developers.google.com/chart/interactive/docs/gallery/geochart)) rather than abbreviated country codes.
 
-6. Before migration, edit arapheno/phenotypedb/forms.py and comment out lines 58 and 65, which look like
+6. Before migration, edit xxxpheno/phenotypedb/forms.py and comment out lines 58 and 65, which look like
 
 phenotype\_search = autocomplete\_light.MultipleChoiceField(...)
 
@@ -99,7 +94,7 @@ source env/bin/activate
 
 7b. Go down one directory (where manage.py lives) and if necessary, erase any existing database.
 
-(env) cd arapheno
+(env) cd xxxpheno
 
 (env) rm db.sqlite3
 
@@ -111,14 +106,11 @@ source env/bin/activate
 
 (env) python manage.py migrate
 
-7e. Load fixtures (JSON files from arapheno/phenotypedb/fixtures) into the new database.
+7e. Load fixtures (JSON files from xxxpheno/phenotypedb/fixtures) into the new database.
 
-(env) python manage.py loaddata species
-
-(env) python manage.py loaddata ontology\_source
-
-(env) python manage.py loaddata ontologies
-
+(env) python manage.py loaddata species  
+(env) python manage.py loaddata ontology\_source  
+(env) python manage.py loaddata ontologies  
 (env) python manage.py loaddata accessions
 
 7f. Give yourself admin access to the database.
@@ -137,7 +129,7 @@ instead. At this point, you should have a database (db.sqlite3) containing the r
 
 (env) deactivate
 
-9. Uncomment the two lines of arapheno/phenotypedb/forms.py, reversing step 6.
+9. Uncomment the two lines of xxxpheno/phenotypedb/forms.py, reversing step 6.
 
 **Set up and run Docker**
 
@@ -275,7 +267,7 @@ Removing intermediate container a4b047c43e9b
 
 ---\&gt; b7d68559002f
 
-Step 14/17 : RUN /srv/web/write\_version.sh /srv/web/arapheno/phenotypedb/\_\_init\_\_.py
+Step 14/17 : RUN /srv/web/write\_version.sh /srv/web/xxxpheno/phenotypedb/\_\_init\_\_.py
 
 ---\&gt; Running in aac2d20314ee
 
@@ -283,7 +275,7 @@ Removing intermediate container aac2d20314ee
 
 ---\&gt; d21931e18b2d
 
-Step 15/17 : WORKDIR /srv/web/arapheno
+Step 15/17 : WORKDIR /srv/web/xxxpheno
 
 ---\&gt; Running in 2f48e081f841
 
@@ -379,27 +371,29 @@ Delete old stopped containers (after you get yours working)
 
 sudo docker prune
 
-**Customization**
+### Customization
 
 Customization (for example, to fork ArachisPheno for another species like MedicPheno) involves changing species information, institutional links, and configuration settings. These are about evenly divided between python and HTML files.
 
-To search for \&lt;text\&gt; within all files in \&lt;root\_directory\&gt;,
+Since commit #20be020..., many of the changes required for customization can be made in the application settings file, `xxxpheno/xxxpheno/settings/defaults.py`
 
-grep -rl \&lt;root\_directory\&gt; -e \&lt;text\&gt;
+To search for _text_ within all files in _root_directory_,
 
-This returns a list of file names whose contents include \&lt;text\&gt;. You can use this to track down all instances of terms like &quot;Arachis&quot;.
+`grep -rl root_directory -e text`
+
+This returns a list of file names whose contents include _text_. You can use this to track down all instances of terms like _Arachis_.
 
 To see exactly what we did to convert AraPheno to ArachisPheno, consult the [commit history](https://github.com/legumeinfo/ArachisPheno/commits/master).
 
 1. Species information
 
-arapheno/phenotypedb/fixtures/species.json
+xxxpheno/phenotypedb/fixtures/species.json
 
 Your species go(es) here. NCBI ids are available from [https://www.ncbi.nlm.nih.gov/taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy).
 
-arapheno/phenotypedb/fixtures/accessions.json
+xxxpheno/phenotypedb/fixtures/accessions.json
 
-Your accessions go here. If their id/name format is different from &quot;PI nnnnnn&quot;, you must also modify ACCESSION\_ID\_REGEX in arapheno/arapheno/urls.py (line 30) to make your URLs accept them.
+Your accessions go here. If their id/name format is different from &quot;PI nnnnnn&quot;, you must also modify ACCESSION\_ID\_REGEX in xxxpheno/xxxpheno/urls.py (line 30) to make your URLs accept them.
 
 2. Institutional links
 
@@ -411,11 +405,11 @@ Image files live in static/img, CSS files in static/css, etc.
 
 Docker settings live in the home directory (ArachisPheno).
 
-The ArachisPheno settings files live in arapheno/arapheno/settings.
+The ArachisPheno settings files live in xxxpheno/xxxpheno/settings.
 
-arapheno/arapheno/settings/private\_settings.py
+xxxpheno/xxxpheno/settings/private\_settings.py
 
-BASE\_URL is your application&#39;s URL. For ArachisPheno we hid it here so that unauthorized peanut phenotype enthusiasts could not discover it even if they stumble onto the repository.
+_BASE_URL_ is your application's URL. For ArachisPheno we hid it here so that unauthorized peanut phenotype enthusiasts could not discover it even if they stumble onto the repository.
 
 **Future tasks**
 
@@ -423,19 +417,14 @@ BASE\_URL is your application&#39;s URL. For ArachisPheno we hid it here so that
 
 Private studies. I started working on this but did not get very far, see these modified files:
 
-arapheno/phenotypedb/forms\_private\_data.py
-
-arapheno/phenotypedb/models\_private\_data.py
-
-arapheno/phenotypedb/views\_private\_data.py
-
+xxxpheno/phenotypedb/forms\_private\_data.py  
+xxxpheno/phenotypedb/models\_private\_data.py  
+xxxpheno/phenotypedb/views\_private\_data.py  
 html/home/upload\_private\_data.html
 
 which are in progress, not in the repository.
 
 Redirect to pages other than the home page after login, if specified.
-
-Change remaining &quot;arapheno&quot; references (module and settings) in the python code (low priority, not part of the user interface).
 
 How to Cite ArachisPheno FAQ: currently hidden. Requires citation(s) and screen captures.
 
@@ -445,26 +434,20 @@ Replace the SQLite database with another kind, like PostgreSQL? We have seen two
 
 a. &quot;Too many SQL variables&quot; error in phenotype values.
 
-b. In arapheno/phenotypedb/views.py, lines 76-94, there should be a one-liner for tabulating accessions by country instead of by phenotype values (or replicates), but SQLite does not support it.
+b. In xxxpheno/phenotypedb/views.py, lines 76-94, there should be a one-liner for tabulating accessions by country instead of by phenotype values (or replicates), but SQLite does not support it.
 
 Allow categorical and binary (boolean) phenotype values in addition to numeric ones.
 
 2. Cosmetic enhancements
 
-Remove commented-out institutional links left over from AraPheno.
-
 Tick labels with fewer significant figures for histogram bin boundaries.
 
 Restore the Download Database and Take a Tour features. Note: to create the database archive so users can download it,
 
-cd ~/ArachisPheno
-
-source env/bin/activate
-
-(env) cd arapheno
-
-(env) python manage.py generate\_database\_dump
-
+cd ~/ArachisPheno  
+source env/bin/activate  
+(env) cd xxxpheno  
+(env) python manage.py generate\_database\_dump  
 (env) deactivate
 
 This generates the database dump at ~/ArachisPheno/static/database.zip.
