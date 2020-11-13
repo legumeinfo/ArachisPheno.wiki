@@ -5,7 +5,7 @@ Converted to Markdown (https://word2md.com) from Sven's docx file (14 April 2020
 Sven Redsun  
 svengato [at] svengato [dot] com
 
-These notes should help you set up ArachisPheno from scratch on a pristine virtual machine, and provide guidance for proposed forks like MedicPheno.
+These notes should help you set up ArachisPheno from scratch on a pristine virtual machine.
 
 ### Setup
 
