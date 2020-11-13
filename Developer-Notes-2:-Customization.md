@@ -11,33 +11,68 @@ These notes should help you customize an ArachisPheno fork for another genus or 
 
 Customization involves changing species information, institutional links, and configuration settings. These are about evenly divided between python and HTML files.
 
-Since commit #20be020..., many of the changes required for customization can be made in the application settings file, `xxxpheno/xxxpheno/settings/defaults.py`. However, you will still need to edit some files by hand.
+Since commit #20be020..., many of the changes required for customization can be made in the application settings file, `xxxpheno/xxxpheno/settings/defaults.py`. However, you will still need to edit some files by hand:
 
+README.md  
+Arbitrarily customizable.
+
+html/home/about.html  
+Add desired people and institutions.
+
+html/home/home.html  
+Change the Feedback link. ArachisPheno uses the PeanutBase contact form but you could use the built-in feedback page, BASE_URL/feedback
+
+html/home/links.html  
+Add desired links.
+
+docker-compose.yml  
+Just ALLOWED_HOSTS. To do: it may be possible to use the value defined in the application settings.
+
+arachispheno_maint.html  
+File name, e-mail address and application name.
+
+static/css/arachispheno.css  
+File name and (optionally) contents.
+
+static/img/arachispheno_background.jpg  
+File name and background image. AraPheno used five different background images suitable for different pages, but in ArachisPheno we simplified it to this one.
+
+static/img/_<other images>_
+Your institutional logos and citation examples go here.
+
+xxxpheno/xxxpheno/settings/private_settings.py  
+Private settings such as whether user authentication is required. To do: merge into the default settings?
+
+xxxpheno/xxxpheno/settings/defaults.py  
 APP_PREFIX = 'Arachis'  
 What comes before 'Pheno' in the application name, used for ...
 
 APP_NAME = APP_PREFIX + 'Pheno'  
-APP_NAME_LOWER = APP_NAME.lower()
+APP_NAME_LOWER = APP_NAME.lower()  
+The application name and its lower case equivalent.
 
-APP_SPECIES = 'peanut'
+APP_SPECIES = 'peanut'  
+For text like "ArachisPheno (peanut) species".
 
 APP_BACKGROUND_IMAGE = APP_NAME_LOWER + '_background.jpg'  
-APP_CSS_FILENAME = APP_NAME_LOWER + '.css'
+APP_CSS_FILENAME = APP_NAME_LOWER + '.css'  
+CSS and background image file names.
 
 APP_TITLE_BACKGROUND_COLOR = '#4D0D00'  
 APP_TITLE_WIDTH = '275px'  
 APP_TITLE_ICON = 'peanutbase_logo.png'  
 APP_TITLE_ICON_WIDTH = 49  
-APP_TITLE_ICON_HEIGHT = 42
+APP_TITLE_ICON_HEIGHT = 42  
+Settings for the application menu bar.
 
 APP_TWITTER_FEED = 'https://twitter.com/peanutbaseorg'  
 APP_TWITTER_TEXT = 'Tweets by PeanutBase'  
+Twitter feed settings. If your organization does not tweet, you should comment out the Twitter section of the home pages (html/home/home.html and home_rnaseq.html).
 
 APP_CORRELATION_PHENOTYPE_IDS = '2,3,5,7,11,13,17,19,23,29'  
 Used for phenotype correlation examples. I think there is a limit of ten. Use less if your data contain less than ten phenotypes.
 
-To search for _text_ within all files in _root_directory_,
-
+To search for _text_ within all files in _root_directory_,  
 `grep -rl root_directory -e text`
 
 This returns a list of file names whose contents include _text_. You can use this to track down all instances of terms like _Arachis_.
