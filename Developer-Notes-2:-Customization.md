@@ -7,7 +7,7 @@ svengato [at] svengato [dot] com
 
 These notes should help you customize an ArachisPheno fork for another genus or species, like MedicPheno.
 
-### Customization
+## Customization
 
 Customization involves changing species information, institutional links, and configuration settings. These are about evenly divided between python and HTML files.
 
@@ -29,10 +29,11 @@ docker-compose.yml
 Just ALLOWED_HOSTS. To do: it may be possible to use the value defined in the application settings.
 
 arachispheno_maint.html  
-File name, e-mail address and application name.
+File name, e-mail address and application name.  
+Note that it is not currently used. To do eventually: display it when the application is down.
 
 static/css/arachispheno.css  
-File name and (optionally) contents.
+File name and (optionally) contents (HTML style definitions).
 
 static/img/arachispheno_background.jpg  
 File name and background image. AraPheno used five different background images suitable for different pages, but in ArachisPheno we simplified it to this one.
@@ -41,7 +42,8 @@ static/img/_<other images>_
 Your institutional logos and citation examples go here.
 
 xxxpheno/xxxpheno/settings/private_settings.py  
-Private settings such as whether user authentication is required. To do: merge into the default settings?
+Private settings such as whether user authentication is required. To do: merge into the default settings?  
+_BASE_URL_ is your application's URL. For ArachisPheno we hid it here so that unauthorized peanut phenotype enthusiasts could not discover it even if they stumble onto the repository.
 
 xxxpheno/xxxpheno/settings/defaults.py  
 APP_PREFIX = 'Arachis'  
@@ -79,28 +81,21 @@ This returns a list of file names whose contents include _text_. You can use thi
 
 To see exactly what we did to convert AraPheno to ArachisPheno, consult the [commit history](https://github.com/legumeinfo/ArachisPheno/commits/master).
 
-1. Species information
+### Species and Accessions
 
-xxxpheno/phenotypedb/fixtures/species.json
-
+xxxpheno/phenotypedb/fixtures/species.json  
 Your species go(es) here. NCBI ids are available from [https://www.ncbi.nlm.nih.gov/taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy).
 
-xxxpheno/phenotypedb/fixtures/accessions.json
-
+xxxpheno/phenotypedb/fixtures/accessions.json  
 Your accessions go here. If their id/name format is different from &quot;PI nnnnnn&quot;, you must also modify ACCESSION\_ID\_REGEX in xxxpheno/xxxpheno/urls.py (line 30) to make your URLs accept them.
 
-2. Institutional links
+### Institutional links
 
 Some of the original AraPheno HTML code was commented out instead of removed, so if you want to restore any of their design elements, it may be as easy as uncommenting and then substituting your own text and images.
 
-Image files live in static/img, CSS files in static/css, etc.
+### Unused files
 
-3. Network and system configuration
+Do not worry about these.
 
-Docker settings live in the home directory (ArachisPheno).
-
-The ArachisPheno settings files live in xxxpheno/xxxpheno/settings.
-
-xxxpheno/xxxpheno/settings/private\_settings.py
-
-_BASE_URL_ is your application's URL. For ArachisPheno we hid it here so that unauthorized peanut phenotype enthusiasts could not discover it even if they stumble onto the repository.
+Jenkinsfile  
+html/rest_framework/api.html (already generalized)
