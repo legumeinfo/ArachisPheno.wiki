@@ -1,3 +1,5 @@
 Welcome to the ArachisPheno wiki!
 
-[[Developer Notes|DeveloperNotes]]
+### Developer Notes
+[[Setup|Developer Notes 1: Setup]]  
+[[Customization|Developer Notes 2: Customization]]
