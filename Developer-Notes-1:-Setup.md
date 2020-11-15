@@ -22,13 +22,13 @@ Note: for Fedora, dnf is supposedly preferable to yum.
 `cd ~`  
 `git clone https://github.com/legumeinfo/ArachisPheno`
 
-3. Create a Python 2 virtual environment called env. This will be convenient for Django migration (creating or modifying the database) and other tasks.
+3. Create a Python 2 virtual environment called `env`. This will be convenient for Django migration (creating or modifying the database) and other tasks.
 
 `cd ~/ArachisPheno`  
 `sudo pip3 install virtualenv`  
 `virtualenv -p python2.7 env`
 
-4. Enter the virtual environment and install ArachisPheno's required Python modules (listed in requirements.txt).
+4. Enter the virtual environment and install ArachisPheno's required Python modules (listed in `requirements.txt`).
 
 `cd ~/ArachisPheno`  
 `source env/bin/activate`  
@@ -48,10 +48,10 @@ which installed gcc, gcc-c++, annobin, binutils, cpp, isl, libmpc, libstdc++-dev
 
 which installed python2-devel, python-rpm-macros, python2-rpm-macros, python3-rpm-generators and upgraded python2 and python2-libs.
 
-psycopg2 still could not find Python.h, as the expected env/include directory was missing. I created this, plus a symbolic link to the Python headers.
+psycopg2 still could not find `Python.h`, as the expected `env/include` directory was missing. I created this, plus a symbolic link to the Python headers.
 
 `mkdir env/include`  
-`cd env/include` (sdash added. Otherwise creates multiple errors in next step)  
+`cd env/include`  
 `ln -s /usr/include/python2.7/ .`
 
 Then go back to the ArachisPheno directory and try again,
@@ -59,14 +59,14 @@ Then go back to the ArachisPheno directory and try again,
 `cd ~/ArachisPheno`  
 `(env) pip install -r requirements.txt`
 
-5. Copy required files not in the repository from dev-arachispheno:~/ArachisPheno
+5. Copy required files not in the repository from `dev-arachispheno:~/ArachisPheno`
 
 `xxxpheno/create_pristine_db.sh` (optional)  
 `xxxpheno/xxxpheno/settings/private_settings.py`  
 `xxxpheno/phenotypedb/fixtures/accessions.json`  
 `data/*.*`
 
-The `data/` directory contains Sudhansu's raw data files, my python scripts for scrubbing them, and the resulting accessions and study files. To create your own accessions.json, adapt and run `scrub_accessions.py`. Note that accessions.json should contain country names (matching those in Google Charts [GeoChart](https://developers.google.com/chart/interactive/docs/gallery/geochart)) rather than abbreviated country codes.
+The `data/` directory contains Sudhansu's raw data files, my python scripts for scrubbing them, and the resulting accessions and study files. To create your own `accessions.json`, adapt and run `scrub_accessions.py`. Note that `accessions.json` should contain country names (matching those in Google Charts [GeoChart](https://developers.google.com/chart/interactive/docs/gallery/geochart)) rather than abbreviated country codes.
 
 6. Before migration, edit `xxxpheno/phenotypedb/forms.py` and comment out lines 58 and 65, which look like
 
@@ -115,7 +115,7 @@ For convenience, I combined steps 7d-f into a shell script, so you may run
 
 `(env) ./create_pristine_db.sh`
 
-instead. At this point, you should have a database (db.sqlite3) containing the required fixtures (public information) and a single admin user, but no phenotypes or studies yet.
+instead. At this point, you should have a database (`xxxpheno/db.sqlite3`) containing the required fixtures (public information) and a single admin user, but no phenotypes or studies yet.
 
 8. Exit the Python virtual environment.
 
@@ -155,9 +155,9 @@ Install Docker Engine - Community
 
 Its output looks like
 
-`WARNING: The DATACITE_USERNAME variable is not set. Defaulting to a blank string.`
-`WARNING: The DATACITE_PASSWORD variable is not set. Defaulting to a blank string.`
-`WARNING: The EMAIL_HOST variable is not set. Defaulting to a blank string.`
+`WARNING: The DATACITE_USERNAME variable is not set. Defaulting to a blank string.`  
+`WARNING: The DATACITE_PASSWORD variable is not set. Defaulting to a blank string.`  
+`WARNING: The EMAIL_HOST variable is not set. Defaulting to a blank string.`  
 `WARNING: The EMAIL_USER variable is not set. Defaulting to a blank string.`
 
 `Building web`
@@ -290,10 +290,8 @@ Its output looks like
 
 `Successfully tagged arachispheno_web:latest`
 
-`Starting arachispheno_db_1 ... done`
-
-`Recreating arachispheno_web_1 ... done`
-
+`Starting arachispheno_db_1 ... done`  
+`Recreating arachispheno_web_1 ... done`  
 `arachispheno_nginx_1 is up-to-date`
 
 ### Run ArachisPheno through Docker
@@ -314,7 +312,7 @@ Its output looks like
 `Name: Regular Users`  
 `(no special permissions)`
 
-Click Save.
+Click **Save**.
 
 3b. Create the guest user (substitute their username for other individual regular users).
 
@@ -322,19 +320,19 @@ Click Save.
 `Username: guest`  
 `Password: ********`
 
-Click Save.
+Click **Save**.
 
-3c. The Change User screen will appear. Under Permissions, select Regular Users and move it to the guest user's Chosen Groups. Click Save.
+3c. The **Change User** screen will appear. Under **Permissions**, select **Regular Users** and move it to the guest user's **Chosen Groups**. Click **Save**.
 
 4. A Study file has the format
 
 `accession_id,replicate_id,phenotype_1,phenotype_2,phenotype_3,...`
 
-where phenotype_n is the name of the nth phenotype, followed by rows of accession id, replicate id, and phenotype values. Note that all phenotype values must currently be numeric, so make sure to remove any categorical or boolean columns. The python script scrub_study.py lets you specify which columns to omit.
+where _phenotype_n_ is the name of the _n_th phenotype, followed by rows of accession id, replicate id, and phenotype values. Note that all phenotype values must currently be numeric, so make sure to remove any categorical or boolean columns. The python script `scrub_study.py` lets you specify which columns to omit.
 
 5. To upload a study and its phenotypes, click Submit Phenotypes and complete the form. Note that if the accessions mentioned in your study do not match an existing accession from the database, ArachisPheno will reject the study. If accepted, it will send an e-mail notice to the submitter.
 
-6. In the admin interface, find this study under Submissions. Curate (which involves adding the relevant ontology terms for each phenotype, etc), then publish the study through the admin interface, under Submissions. The study will be visible once you set its status to Published. Any status change generates an e-mail message to the original submitter.
+6. In the admin interface, find this study under **Submissions**. Curate (which involves adding the relevant ontology terms for each phenotype, etc), then publish the study through the admin interface, under **Submissions**. The study will be visible once you set its status to **Published**. Any status change generates an e-mail message to the original submitter.
 
 7. Useful Docker commands ([documentation](https://docs.docker.com/engine/reference/commandline/docker/))
 
