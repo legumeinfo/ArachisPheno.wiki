@@ -328,7 +328,7 @@ Click **Save**.
 
 `accession_id,replicate_id,phenotype_1,phenotype_2,phenotype_3,...`
 
-where _phenotype_n_ is the name of the _n_th phenotype, followed by rows of accession id, replicate id, and phenotype values. Note that all phenotype values must currently be numeric, so make sure to remove any categorical or boolean columns. The python script `scrub_study.py` lets you specify which columns to omit.
+where _phenotype_n_ is the name of the nth phenotype, followed by rows of accession id, replicate id, and phenotype values. Note that all phenotype values must currently be numeric, so make sure to remove any categorical or boolean columns. The python script `scrub_study.py` lets you specify which columns to omit.
 
 5. To upload a study and its phenotypes, click Submit Phenotypes and complete the form. Note that if the accessions mentioned in your study do not match an existing accession from the database, ArachisPheno will reject the study. If accepted, it will send an e-mail notice to the submitter.
 
