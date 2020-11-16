@@ -9,7 +9,7 @@ These notes should help you customize an ArachisPheno fork for another genus or 
 
 ## Customization
 
-Customization involves changing species information, institutional links, and configuration settings. These are about evenly divided between python and HTML files. To see exactly what we did to convert AraPheno to ArachisPheno, consult the [commit history](https://github.com/legumeinfo/ArachisPheno/commits/master).
+Customization involves changing species information, institutional links, and configuration settings. To see exactly what we did to convert AraPheno to ArachisPheno, consult the [commit history](https://github.com/legumeinfo/ArachisPheno/commits/master). Some of the original AraPheno HTML code was commented out instead of removed, so if you want to restore any of their design elements, it may be as easy as uncommenting and then substituting your own text and images.
 
 Since [this commit](https://github.com/legumeinfo/ArachisPheno/commit/20be0200a52389eda27f3c1f2a6bb35d41bb1621), many of the changes required for customization can be made in the application settings file, `xxxpheno/xxxpheno/settings/defaults.py`. However, you will still need to edit some files by hand:
 
@@ -85,19 +85,14 @@ Private settings that should not be exposed in the GitHub repository. To do: mer
 
 ### Species and Accessions
 
-xxxpheno/phenotypedb/fixtures/species.json  
+`xxxpheno/phenotypedb/fixtures/species.json`  
 Your species go(es) here. NCBI ids are available from [https://www.ncbi.nlm.nih.gov/taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy).
 
-xxxpheno/phenotypedb/fixtures/accessions.json  
-Your accessions go here. If their id/name format is different from &quot;PI nnnnnn&quot;, you must also modify ACCESSION\_ID\_REGEX in xxxpheno/xxxpheno/urls.py (line 30) to make your URLs accept them.
-
-### Institutional links
-
-Some of the original AraPheno HTML code was commented out instead of removed, so if you want to restore any of their design elements, it may be as easy as uncommenting and then substituting your own text and images.
+`xxxpheno/phenotypedb/fixtures/accessions.json`  
+Your accessions go here. If their id/name format is different from "PI nnnnnn", you must also modify ACCESSION_ID_REGEX in `xxxpheno/xxxpheno/urls.py` (line 30) to make your URLs accept them.
 
 ### Unused files
 
-Do not worry about these.
-
-Jenkinsfile  
-html/rest_framework/api.html (already generalized)
+Do not worry about these:  
+`Jenkinsfile`  
+`html/rest_framework/api.html` (already generalized)
