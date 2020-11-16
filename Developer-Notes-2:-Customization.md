@@ -9,77 +9,79 @@ These notes should help you customize an ArachisPheno fork for another genus or 
 
 ## Customization
 
-Customization involves changing species information, institutional links, and configuration settings. These are about evenly divided between python and HTML files.
+Customization involves changing species information, institutional links, and configuration settings. These are about evenly divided between python and HTML files. To see exactly what we did to convert AraPheno to ArachisPheno, consult the [commit history](https://github.com/legumeinfo/ArachisPheno/commits/master).
 
-Since commit #20be020..., many of the changes required for customization can be made in the application settings file, `xxxpheno/xxxpheno/settings/defaults.py`. However, you will still need to edit some files by hand:
+Since [this commit](https://github.com/legumeinfo/ArachisPheno/commit/20be0200a52389eda27f3c1f2a6bb35d41bb1621), many of the changes required for customization can be made in the application settings file, `xxxpheno/xxxpheno/settings/defaults.py`. However, you will still need to edit some files by hand:
 
-README.md  
+`README.md`  
 Arbitrarily customizable.
 
-html/home/about.html  
+`html/home/about.html`  
 Add desired people and institutions.
 
-html/home/home.html  
+`html/home/home.html`  
 Change the Feedback link. ArachisPheno uses the PeanutBase contact form but you could use the built-in feedback page, BASE_URL/feedback
 
-html/home/links.html  
+`html/home/links.html`  
 Add desired links.
 
-docker-compose.yml  
+`docker-compose.yml`  
 Just ALLOWED_HOSTS. To do: it may be possible to use the value defined in the application settings.
 
-arachispheno_maint.html  
+`arachispheno_maint.html`  
 File name, e-mail address and application name.  
 Note that it is not currently used. To do eventually: display it when the application is down.
 
-static/css/arachispheno.css  
+`static/css/arachispheno.css`  
 File name and (optionally) contents (HTML style definitions).
 
-static/img/arachispheno_background.jpg  
+`static/img/arachispheno_background.jpg`  
 File name and background image. AraPheno used five different background images suitable for different pages, but in ArachisPheno we simplified it to this one.
 
-static/img/_<other images>_
+`static/img/<other images>`  
 Your institutional logos and citation examples go here.
 
-xxxpheno/xxxpheno/settings/private_settings.py  
-Private settings such as whether user authentication is required. To do: merge into the default settings?  
-_BASE_URL_ is your application's URL. For ArachisPheno we hid it here so that unauthorized peanut phenotype enthusiasts could not discover it even if they stumble onto the repository.
+`xxxpheno/xxxpheno/settings/defaults.py`  
+Most application settings go here.
 
-xxxpheno/xxxpheno/settings/defaults.py  
-APP_PREFIX = 'Arachis'  
-What comes before 'Pheno' in the application name, used for ...
+&emsp;APP_PREFIX  
+&emsp;What comes before 'Pheno' in the application name (example: Arachis).
 
-APP_NAME = APP_PREFIX + 'Pheno'  
-APP_NAME_LOWER = APP_NAME.lower()  
-The application name and its lower case equivalent.
+&emsp;APP_NAME, APP_NAME_LOWER  
+&emsp;The application name (example: ArachisPheno) and its lower case equivalent (arachispheno).  
 
-APP_SPECIES = 'peanut'  
-For text like "ArachisPheno (peanut) species".
+&emsp;APP_SPECIES  
+&emsp;The species of interest (example: peanut).
 
-APP_BACKGROUND_IMAGE = APP_NAME_LOWER + '_background.jpg'  
-APP_CSS_FILENAME = APP_NAME_LOWER + '.css'  
-CSS and background image file names.
+&emsp;APP_BACKGROUND_IMAGE, APP_CSS_FILENAME  
+&emsp;The background image and CSS file names.
 
-APP_TITLE_BACKGROUND_COLOR = '#4D0D00'  
-APP_TITLE_WIDTH = '275px'  
-APP_TITLE_ICON = 'peanutbase_logo.png'  
-APP_TITLE_ICON_WIDTH = 49  
-APP_TITLE_ICON_HEIGHT = 42  
-Settings for the application menu bar.
+&emsp;APP_TITLE_BACKGROUND_COLOR, APP_TITLE_WIDTH, APP_TITLE_ICON, APP_TITLE_ICON_WIDTH, APP_TITLE_ICON_HEIGHT  
+&emsp;Settings for the application title bar, which appears at the top of the page.
 
-APP_TWITTER_FEED = 'https://twitter.com/peanutbaseorg'  
-APP_TWITTER_TEXT = 'Tweets by PeanutBase'  
-Twitter feed settings. If your organization does not tweet, you should comment out the Twitter section of the home pages (html/home/home.html and home_rnaseq.html).
+&emsp;APP_TWITTER_FEED, APP_TWITTER_TEXT  
+&emsp;Twitter feed settings. If your organization does not tweet, you should comment out the Twitter section of the home pages (`html/home/home.html` and `home_rnaseq.html`).
 
-APP_CORRELATION_PHENOTYPE_IDS = '2,3,5,7,11,13,17,19,23,29'  
-Used for phenotype correlation examples. I think there is a limit of ten. Use less if your data contain less than ten phenotypes.
+&emsp;APP_CORRELATION_PHENOTYPE_IDS  
+&emsp;Used for phenotype correlation examples. I think there is a limit of ten, so use less if your data contain less than ten phenotypes.
 
-To search for _text_ within all files in _root_directory_,  
-`grep -rl root_directory -e text`
+&emsp;EMAIL_HOST, EMAIL_PORT, EMAIL_ADDRESS  
+&emsp;For sending e-mail to users, such as reporting their study submission status.
 
-This returns a list of file names whose contents include _text_. You can use this to track down all instances of terms like _Arachis_.
+&emsp;ALLOWED_HOSTS  
+&emsp;Your host name goes here.
 
-To see exactly what we did to convert AraPheno to ArachisPheno, consult the [commit history](https://github.com/legumeinfo/ArachisPheno/commits/master).
+&emsp;DATACITE_PREFIX  
+&emsp;To do - see issue [#13](https://github.com/legumeinfo/ArachisPheno/issues/13).
+
+`xxxpheno/xxxpheno/settings/private_settings.py`  
+Private settings that should not be exposed in the GitHub repository. To do: merge into the default settings?  
+
+&emsp;BASE_URL  
+&emsp;Your application's base URL.
+
+&emsp;REQUIRE_USER_AUTHENTICATION  
+&emsp;Whether to require user authentication.
 
 ### Species and Accessions
 
