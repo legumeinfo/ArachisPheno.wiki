@@ -22,7 +22,7 @@ Then, for every affected branch,
 
 5. Rebase to the master branch, and push
 
-`git rebase master`
+`git rebase master`  
 `git push`
 
 ### Changes to a single application
