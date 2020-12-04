@@ -16,11 +16,16 @@ There is now a master branch and application-specific branches (currently arachi
 
 Then, for every affected branch,
 
-4. Switch to that branch
+4. If on a different system, update the master branch there
+
+`git checkout master`  
+`git pull`
+
+5. Switch to your branch
 
 `git checkout <xxxpheno>`
 
-5. Rebase to the master branch, and push
+6. Rebase to the master branch, and push
 
 `git rebase master`  
 `git push`
