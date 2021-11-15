@@ -2,9 +2,6 @@ Converted to Markdown (https://word2md.com) from Sven's docx file (14 April 2020
 
 # ArachisPheno Developer Notes
 
-Sven Redsun  
-sgr [at] ncgr [dot] org
-
 These notes should help you set up ArachisPheno from scratch on a pristine virtual machine.
 
 ## Setup
